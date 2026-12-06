@@ -10,6 +10,10 @@ describe('Item Integration Tests', function() {
 	let testList;
 
 	before(async function() {
+		if (!process.env.ANYLIST_USERNAME || !process.env.ANYLIST_PASSWORD) {
+			this.skip();
+		}
+
 		client = await getAuthenticatedClient();
 		testList = await getTestList(client);
 	});
